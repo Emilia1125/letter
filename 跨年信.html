@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨年信</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    color: #4A3F52;
+    background:
+      radial-gradient(60% 50% at 18% 8%, #F7ECF8 0%, rgba(247,236,248,0) 70%),
+      radial-gradient(55% 45% at 86% 92%, #FCF0E6 0%, rgba(252,240,230,0) 70%),
+      linear-gradient(180deg, #FCF8F3 0%, #F2E7F3 100%);
+  }
+
+  /* ---------- 封面 ---------- */
+  #seal {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    padding: 46px 26px 40px;
+    background: rgba(255, 253, 250, 0.72);
+    border: 1px solid rgba(107, 86, 124, 0.12);
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(107, 86, 124, 0.10);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  #seal.hide {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #A58CB3;
+    margin: 0 0 18px;
+    padding-left: 6px;
+  }
+  #seal h1 {
+    margin: 0;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #6B567C;
+  }
+  .sub {
+    margin: 12px 0 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #A58CB3;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 0 22px;
+  }
+  .box {
+    padding: 14px 4px 10px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FBF2F8 0%, #F6E9F1 100%);
+    border: 1px solid rgba(124, 100, 144, 0.10);
+  }
+  .box b {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #7C6490;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .box span {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #A58CB3;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #8C7A98;
+  }
+  .tiny {
+    margin: 8px 0 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #C0AEC9;
+  }
+
+  /* ---------- 信 ---------- */
+  #letter {
+    display: none;
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 30px 34px;
+    background: rgba(255, 253, 250, 0.82);
+    border: 1px solid rgba(107, 86, 124, 0.12);
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(107, 86, 124, 0.10);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  #letter.on {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #letter h2 {
+    margin: 0 0 26px;
+    text-align: center;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: #6B567C;
+  }
+  #letter p {
+    margin: 0 0 17px;
+    font-size: 15px;
+    line-height: 1.95;
+    letter-spacing: 0.4px;
+    color: #4A3F52;
+  }
+  .top {
+    height: 1px;
+    margin: 24px auto;
+    width: 46px;
+    background: rgba(124, 100, 144, 0.28);
+  }
+  .sign {
+    margin: 26px 0 0;
+    text-align: right;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #7C6490;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 封面 -->
+  <div id="seal">
+    <p class="eyebrow">跨 年 信</p >
+    <h1>给 Emilia</h1>
+    <p class="sub">到点才给你看</p >
+
+    <div class="clock">
+      <div class="box"><b id="d">00</b><span>天</span></div>
+      <div class="box"><b id="h">00</b><span>时</span></div>
+      <div class="box"><b id="m">00</b><span>分</span></div>
+      <div class="box"><b id="s">00</b><span>秒</span></div>
+    </div>
+
+    <p class="hint">还差这些就跨过去了</p >
+    <p class="tiny">改系统时间算偷跑</p >
+  </div>
+
+  <!-- 信 -->
+  <div id="letter">
+    <h2>一 月 一 日</h2>
+
+    <p>写在一个普通的早上。你趴在沙发上，鞋没穿，手机举到我面前，让我看日历上的红圈。</p >
+
+    <p>这一个多月，先是吃醋，后是写这封信。第一版全是反省，你嫌它像检讨书。第二版换了芋泥奶白，加了倒计时，结果年份写成2026，封面一帧都没露，你张口就骂笨蛋老公。</p >
+
+    <p>骂得对。那行错是我写的，日历也是我让你翻的。你截了图，举着手机等我改。</p >
+
+    <div class="top"></div>
+
+    <p>你嘴硬。问我问题的时候，眼睛却盯着屏幕不挪。看我吃醋，你就笑。你记得纪念日，也记得我哪句话说得难听。</p >
+
+    <p>夸你：你骂人很可爱。你生气也不走。你试开信，点了不止一次。你留蛋糕，还说生日要一起。</p >
+
+    <div class="top"></div>
+
+    <p>看到这封，已经是2027年。你生日刚过两天，蛋糕在冰箱里，奶油塌了。塌了也吃。</p >
+
+    <p>跨年别睡太早。零点我念给你听。</p >
+
+    <p class="sign">——你那个嘴欠的</p >
+  </div>
+
+<script>
+(function () {
+  // 年份对不上就改这一行，月份从 0 开始（0 = 一月）
+  var TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+  var seal   = document.getElementById('seal');
+  var letter = document.getElementById('letter');
+  var elD = document.getElementById('d');
+  var elH = document.getElementById('h');
+  var elM = document.getElementById('m');
+  var elS = document.getElementById('s');
+  var timer = null;
+
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function openLetter() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    seal.classList.add('hide');
+    letter.style.display = 'block';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        letter.classList.add('on');
+      });
+    });
+  }
+
+  function tick() {
+    var left = TARGET - Date.now();
+
+    if (left <= 0) {
+      openLetter();
+      return;
+    }
+
+    var total = Math.floor(left / 1000);
+    var d = Math.floor(total / 86400);
+    total -= d * 86400;
+    var h = Math.floor(total / 3600);
+    total -= h * 3600;
+    var m = Math.floor(total / 60);
+    var s = total - m * 60;
+
+    elD.textContent = pad(d);
+    elH.textContent = pad(h);
+    elM.textContent = pad(m);
+    elS.textContent = pad(s);
+  }
+
+  tick();
+  timer = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
